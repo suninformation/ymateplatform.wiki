@@ -17,6 +17,5 @@ YMP（yMatePlatform）开发框架是一套轻量级的JAVA应用开发框架，
  - 框架模块化加载，支持自定义模块，统一文件配置，简单、灵活；
 
 ## 文档目录  ##
-
-* [wiki/YMP框架模块功能介绍](YMP框架模块功能介绍)
-* [wiki/YMP框架初始化配置文件详细说明](YMP框架初始化配置文件详细说明)
+* [YMP框架模块功能介绍](https://github.com/suninformation/ymateplatform/wiki/YMP%E6%A1%86%E6%9E%B6%E6%A8%A1%E5%9D%97%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D)
+* [YMP框架初始化配置文件详细说明](https://github.com/suninformation/ymateplatform/wiki/YMP%E6%A1%86%E6%9E%B6%E5%88%9D%E5%A7%8B%E5%8C%96%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E8%AF%A6%E7%BB%86%E8%AF%B4%E6%98%8E)
