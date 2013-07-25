@@ -1,6 +1,6 @@
 # 概述 #
 
-![](images/ymp_logo.png)
+![](https://github.com/suninformation/ymateplatform/wiki/images/ymp_logo.png)
 
 ## YMP框架是什么？ ##
 YMP（yMatePlatform）开发框架是一套轻量级的JAVA应用开发框架，开发初衷只是想按自己的编码习惯，尽量采用最简单的方式实现我需要的东西，达到简化工作任务、统一开发流程为目标，能够减轻一点点的工作压力，让开发变成快乐的事！
