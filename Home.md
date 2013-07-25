@@ -96,8 +96,8 @@ MVC模块提供了、注册和，并与插件模块整合，
 更多内容参见：[验证模块使用详解](https://github.com/suninformation/ymateplatform/wiki/YMP框架验证模块使用详解)
 
 ### 模块管理器 ###
-模块管理器负责YMP框架各模块的加载、初始化工作，模块的加载顺序、参数配置等均由ymp-conf.properties文件统一配置，请阅读[https://github.com/suninformation/ymateplatform/wiki/框架初始化配置文件详细说明](YMP框架初始化配置文件详细说明)；
+模块管理器负责YMP框架各模块的加载、初始化工作，模块的加载顺序、参数配置等均由ymp-conf.properties文件统一配置，请阅读[框架初始化配置文件详细说明](https://github.com/suninformation/ymateplatform/wiki/YMP框架初始化配置文件详细说明)；
 
 用户可以通过实现IModule接口，开发自定义模块，并将其添加到配置文件的模块加载列表中即可；
 
-更多内容参见：[https://github.com/suninformation/ymateplatform/wiki/模块管理器使用详解](YMP框架模块管理器使用详解)
+更多内容参见：[模块管理器使用详解](https://github.com/suninformation/ymateplatform/wiki/YMP框架模块管理器使用详解)
