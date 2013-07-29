@@ -16,27 +16,28 @@
 ## 如何基于YMP框架搭建WEB应用程序 ##
 
 1. 新建Eclipse工程
-    - STEP 1：选择”Web”->”Dynamic Web Project”，点击”Next”按钮；
 
-        ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_001.png)
+    STEP 1：选择”Web”->”Dynamic Web Project”，点击”Next”按钮；
 
-    - STEP 2：键入工程名称并调整相关设置，点击”Finish”按钮完成；
+    ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_001.png)
 
-        ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_002.png)
+    STEP 2：键入工程名称并调整相关设置，点击”Finish”按钮完成；
+
+    ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_002.png)
 
 2. 调整源码包和编译路径
 
-    - STEP 1：打开新建工程”ympweb-demo”的属性设置，将”Default output folder”路径修改为与下图相同的地址：
+    STEP 1：打开新建工程”ympweb-demo”的属性设置，将”Default output folder”路径修改为与下图相同的地址：
 
-        ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_003.png)
+    ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_003.png)
 
-    - STEP 2：移除已存在的”src”源码包，并添加”src/conf”和”src/core”两个源码包路径，修改结果如下图所示，点击”Ok”保存设置；
+    STEP 2：移除已存在的”src”源码包，并添加”src/conf”和”src/core”两个源码包路径，修改结果如下图所示，点击”Ok”保存设置；
 
-        ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_004.png)
+    ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_004.png)
 
-    - FINAL：工程创建完成后，其目录结构如下图所示，其中”src/conf”目录用于存放相关配置文件，”src/core”目录用于存放相关代码；
+    FINAL：工程创建完成后，其目录结构如下图所示，其中”src/conf”目录用于存放相关配置文件，”src/core”目录用于存放相关代码；
 
-        ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_005.jpg)
+    ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_005.jpg)
 
 3. 添加依赖包，框架所需依赖包复制到”WEB-INF/lib”目录下并刷新工程，如下图所示；
 
@@ -44,110 +45,110 @@
 
 4. 配置并初始化YMP框架
 
-    - STEP 1：修改”web.xml”文件
+    STEP 1：修改”web.xml”文件
 
-            <web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-                    xmlns="http://java.sun.com/xml/ns/javaee"
-                    xmlns:web="http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" 
-                    xsi:schemaLocation="http://java.sun.com/xml/ns/javaee 
-                        http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" 
-                    id="WebApp_ID" version="2.5">
-                <display-name>ympweb-demo</display-name>
-                <listener>
-                    <listener-class>net.ymate.platform.mvc.web.WebMvcEventListener</listener-class>
-                </listener>
-                <filter>
-                    <filter-name>ymatemvc</filter-name>
-                    <filter-class>net.ymate.platform.mvc.web.DispatcherFilter</filter-class>
-                </filter>
-                <filter-mapping>
-                    <filter-name>ymatemvc</filter-name>
-                    <url-pattern>/*</url-pattern>
-                    <dispatcher>REQUEST</dispatcher>
-                    <dispatcher>FORWARD</dispatcher>
-                </filter-mapping>
-                <welcome-file-list>
-                    <welcome-file>index.html</welcome-file>
-                    <welcome-file>index.jsp</welcome-file>
-                </welcome-file-list>
-            </web-app>
+        <web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+                xmlns="http://java.sun.com/xml/ns/javaee"
+                xmlns:web="http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" 
+                xsi:schemaLocation="http://java.sun.com/xml/ns/javaee 
+                    http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" 
+                id="WebApp_ID" version="2.5">
+            <display-name>ympweb-demo</display-name>
+            <listener>
+                <listener-class>net.ymate.platform.mvc.web.WebMvcEventListener</listener-class>
+            </listener>
+            <filter>
+                <filter-name>ymatemvc</filter-name>
+                <filter-class>net.ymate.platform.mvc.web.DispatcherFilter</filter-class>
+            </filter>
+            <filter-mapping>
+                <filter-name>ymatemvc</filter-name>
+                <url-pattern>/*</url-pattern>
+                <dispatcher>REQUEST</dispatcher>
+                <dispatcher>FORWARD</dispatcher>
+            </filter-mapping>
+            <welcome-file-list>
+                <welcome-file>index.html</welcome-file>
+                <welcome-file>index.jsp</welcome-file>
+            </welcome-file-list>
+        </web-app>
 
-    - STEP 2：添加”src/conf/ymp-conf.properties”文件
+    STEP 2：添加”src/conf/ymp-conf.properties”文件
 
-            ymp.dev_model=true
-            ymp.module_list=configuration|logger|jdbc|webmvc
-            
-            ymp.modules.configuration=net.ymate.platform.module.ConfigModule
-            ymp.modules.logger=net.ymate.platform.module.LogModule
-            ymp.modules.webmvc=net.ymate.platform.module.WebMvcModule
-            ymp.modules.jdbc=net.ymate.platform.module.JdbcModule
-            
-            ymp.configs.configuration.config_home=${root}
-            
-            ymp.configs.logger.name=default
-            ymp.configs.logger.level=debug
-            ymp.configs.logger.xml_cfg_file=${user.dir}cfgs/log4j.xml
-            ymp.configs.logger.output_path=${user.dir}logs/
-            ymp.configs.logger.allow_print_console=true
-            
-            ymp.configs.webmvc.base.locale=zh_CN
-            ymp.configs.webmvc.base.charset_encoding=UTF-8
-            ymp.configs.webmvc.base.view_path=/WEB-INF/templates/
-            ymp.configs.webmvc.base.restful_model=true
-            
-            ymp.configs.jdbc.base.show_sql=true
-            ymp.configs.jdbc.base.table_prefix=ymweb_
-            ymp.configs.jdbc.base.datasource_default=default
-            ymp.configs.jdbc.base.datasource_list=default
-            ymp.configs.jdbc.datasource.default.driver_class=com.mysql.jdbc.Driver
-            ymp.configs.jdbc.datasource.default.connection_url=jdbc:mysql://localhost:3306/ymateweb_v2?useUnicode=true&characterEncoding=UTF-8
-            ymp.configs.jdbc.datasource.default.username=root
-            ymp.configs.jdbc.datasource.default.password=admin
+        ymp.dev_model=true
+        ymp.module_list=configuration|logger|jdbc|webmvc
+        
+        ymp.modules.configuration=net.ymate.platform.module.ConfigModule
+        ymp.modules.logger=net.ymate.platform.module.LogModule
+        ymp.modules.webmvc=net.ymate.platform.module.WebMvcModule
+        ymp.modules.jdbc=net.ymate.platform.module.JdbcModule
+        
+        ymp.configs.configuration.config_home=${root}
+        
+        ymp.configs.logger.name=default
+        ymp.configs.logger.level=debug
+        ymp.configs.logger.xml_cfg_file=${user.dir}cfgs/log4j.xml
+        ymp.configs.logger.output_path=${user.dir}logs/
+        ymp.configs.logger.allow_print_console=true
+        
+        ymp.configs.webmvc.base.locale=zh_CN
+        ymp.configs.webmvc.base.charset_encoding=UTF-8
+        ymp.configs.webmvc.base.view_path=/WEB-INF/templates/
+        ymp.configs.webmvc.base.restful_model=true
+        
+        ymp.configs.jdbc.base.show_sql=true
+        ymp.configs.jdbc.base.table_prefix=ymweb_
+        ymp.configs.jdbc.base.datasource_default=default
+        ymp.configs.jdbc.base.datasource_list=default
+        ymp.configs.jdbc.datasource.default.driver_class=com.mysql.jdbc.Driver
+        ymp.configs.jdbc.datasource.default.connection_url=jdbc:mysql://localhost:3306/ymateweb_v2?useUnicode=true&characterEncoding=UTF-8
+        ymp.configs.jdbc.datasource.default.username=root
+        ymp.configs.jdbc.datasource.default.password=admin
 
-    - STEP 3：创建配置体系目录并添加日志配置文件
+    STEP 3：创建配置体系目录并添加日志配置文件
 
-        - 添加”src/conf/commons-logging.properties”文件，内容如下：
+    添加”src/conf/commons-logging.properties”文件，内容如下：
 
-                org.apache.commons.logging.Log=org.apache.commons.logging.impl.Log4JLogger
+        org.apache.commons.logging.Log=org.apache.commons.logging.impl.Log4JLogger
 
-        - 在”WEB-INF”目录下添加”cfgs”目录并添加”log4j.xml”文件，内容如下：
+    在”WEB-INF”目录下添加”cfgs”目录并添加”log4j.xml”文件，内容如下：
 
-                <?xml version="1.0" encoding="UTF-8"?>
-                <!DOCTYPE log4j:configuration SYSTEM "/org/apache/log4j/xmllog4j.dtd">
-                <log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
-                    <appender name="RootFileAppender" class="org.apache.log4j.DailyRollingFileAppender">
-                        <param name="File" value="${LOGS_DIR}/logger-root.log" />
-                        <param name="Append" value="true" />
-                        <param name="DatePattern" value="'.'yyMMddHH" />
-                        <layout class="org.apache.log4j.PatternLayout">
-                            <param name="ConversionPattern" value="[%d{yyyy-MM-dd HH:mm:ss,SSS}] [%p] [%l] %x - %m%n" />
-                        </layout>
-                    </appender>
-                    <appender name="FileAppender" class="org.apache.log4j.DailyRollingFileAppender">
-                        <param name="File" value="${LOGS_DIR}/logger-default.log" />
-                        <param name="Append" value="true" />
-                        <param name="DatePattern" value="'.'yyMMddHH" />
-                        <layout class="org.apache.log4j.PatternLayout">
-                            <param name="ConversionPattern" value="%m%n" />
-                        </layout>
-                    </appender>
-                    <logger name="default">
-                        <level value="debug" />
-                        <appender-ref ref="FileAppender" />
-                    </logger>
-                    <root>
-                        <priority value ="debug"/>
-                        <appender-ref ref="RootFileAppender"/>
-                    </root>
-                </log4j:configuration>
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE log4j:configuration SYSTEM "/org/apache/log4j/xmllog4j.dtd">
+        <log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
+            <appender name="RootFileAppender" class="org.apache.log4j.DailyRollingFileAppender">
+                <param name="File" value="${LOGS_DIR}/logger-root.log" />
+                <param name="Append" value="true" />
+                <param name="DatePattern" value="'.'yyMMddHH" />
+                <layout class="org.apache.log4j.PatternLayout">
+                    <param name="ConversionPattern" value="[%d{yyyy-MM-dd HH:mm:ss,SSS}] [%p] [%l] %x - %m%n" />
+                </layout>
+            </appender>
+            <appender name="FileAppender" class="org.apache.log4j.DailyRollingFileAppender">
+                <param name="File" value="${LOGS_DIR}/logger-default.log" />
+                <param name="Append" value="true" />
+                <param name="DatePattern" value="'.'yyMMddHH" />
+                <layout class="org.apache.log4j.PatternLayout">
+                    <param name="ConversionPattern" value="%m%n" />
+                </layout>
+            </appender>
+            <logger name="default">
+                <level value="debug" />
+                <appender-ref ref="FileAppender" />
+            </logger>
+            <root>
+                <priority value ="debug"/>
+                <appender-ref ref="RootFileAppender"/>
+            </root>
+        </log4j:configuration>
 
-    - STEP 4：调整后，整个工程结构如下图所示：
+    STEP 4：调整后，整个工程结构如下图所示：
 
-        ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_007.jpg)
+    ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_007.jpg)
 
-    - STEP 4：部署到Tomcat容器并启动，检查日志输出，确认框架配置是否成功
+    STEP 5：部署到Tomcat容器并启动，检查日志输出，确认框架配置是否成功
 
-        ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_008.jpg)
+    ![](https://github.com/suninformation/ymateplatform/wiki/images/quickstart/img_008.jpg)
 
 ## 如何添加事件和异常处理器  ##
 
