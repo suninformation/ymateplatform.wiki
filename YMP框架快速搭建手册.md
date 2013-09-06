@@ -452,7 +452,7 @@
 
         public interface ISystemConfigRepository {
         
-            public SystemConfigModel findById(String id, String... filter) throws Exception;
+            public List<SystemConfigModel> findById(String id, String... filter) throws Exception;
             
             public SystemConfigModel insert(SystemConfigModel model) throws Exception;
             
@@ -467,7 +467,6 @@
         @Repository
         public class SystemConfigRepository implements ISystemConfigRepository {
         
-            @Override
             public List<SystemConfigModel> findById(String id, String... filter) throws Exception {
                 ISession _session = JDBC.openSession();
                 try{
@@ -477,7 +476,6 @@
                 }
             }
             
-            @Override
             public SystemConfigModel insert(SystemConfigModel model) throws Exception {
                 ISession _session = JDBC.openSession();
                 try{
@@ -487,7 +485,6 @@
                 }
             }
             
-            @Override
             public SystemConfigModel update(SystemConfigModel model, String... filter) throws Exception {
                 ISession _session = JDBC.openSession();
                 try{
@@ -497,7 +494,6 @@
                 }
             }
             
-            @Override
             public SystemConfigModel delete(SystemConfigModel model) throws Exception {
                 ISession _session = JDBC.openSession();
                 try{
