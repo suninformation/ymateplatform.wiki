@@ -47,6 +47,21 @@
             <dispatcher>FORWARD</dispatcher>
         </filter-mapping>
 
+        <!-- 或者采用Servlet方式，与Filter区别是Servlet方式不支持ignore参数配置，如下:
+        <servlet>
+            <servlet-name>WebMVC</servlet-name>
+            <servlet-class>net.ymate.platform.mvc.web.DispatcherServlet</servlet-class>
+            <init-param>
+                <param-name>prefix</param-name>
+                <param-value></param-value>
+            </init-param>
+        </servlet>
+        <servlet-mapping>
+            <servlet-name>WebMVC</servlet-name>
+            <url-pattern>/service/*</url-pattern>
+        </servlet-mapping>
+        -->
+
         <welcome-file-list>
             <welcome-file>index.html</welcome-file>
             <welcome-file>index.jsp</welcome-file>
@@ -129,9 +144,60 @@
 请求参数绑定是通过注解完成的，目前框架支持如下类型：
 
 - @RequestParam：绑定Request参数；
-- @CookieValue：绑定Cookies参数；
+
+        @RequestMapping("/valid")
+        @RequestMethod
+        public IView paramValidator(@RequestParam String name, @RequestParam int age) {
+            return new TextView("你好，" + name + ", 你今年" + age + "岁了！");
+        }
+
 - @ModelBind：绑定一个实体类，处理类成员参数绑定；
+
+        public class DemoVObject {
+        
+            @PathVariable
+            private String name;
+            
+            @PathVariable
+            private int age;
+            
+            public DemoVObject() {
+            }
+            
+            public String getName() {
+                return name;
+            }
+            
+            public void setName(String name) {
+                this.name = name;
+            }
+            
+            public int getAge() {
+                return age;
+            }
+            
+            public void setAge(int age) {
+                this.age = age;
+            }
+        
+        }
+
+
+        @RequestMapping("/validVO/{name}/{age}")
+        @RequestMethod
+        public IView paramValidator_VO(@RequestParam String sex, @ModelBind DemoVObject vo) {
+            return new TextView("你好，" + vo.getName() + (sex.equals("男") ? "先生" : "小姐") + ", 你今年" + vo.getAge() + "岁了！");
+        }
+
 - @PathVariable：根根规则拆分URL路径，提取并绑定参数；
+
+        @RequestMapping("/valid/{name}/{age}")
+        @RequestMethod
+        public IView paramValidator(@PathVariable String name, @PathVariable int age) {
+            return new TextView("你好，" + name + ", 你今年" + age + "岁了！");
+        }
+
+- @CookieValue：绑定Cookies参数；
 - @RequestHeader：绑定请求头参数；
 
 ## 视图 ##
