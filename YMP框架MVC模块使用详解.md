@@ -53,7 +53,7 @@
             <servlet-class>net.ymate.platform.mvc.web.DispatcherServlet</servlet-class>
             <init-param>
                 <param-name>prefix</param-name>
-                <param-value></param-value>
+                <param-value>/service</param-value>
             </init-param>
         </servlet>
         <servlet-mapping>
