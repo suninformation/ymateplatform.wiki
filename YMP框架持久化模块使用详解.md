@@ -331,7 +331,7 @@
 
 - 执行查询
 
-        public PageResultSet<Object[]> findByCompositeQuery(String where, Object[] params, int page, int pageSize) throws Exception {
+        public PageResultSet<Object[]> findByCmpQuery(String where, Object[] params, int page, int pageSize) throws Exception {
             ISession session = JDBC.openSession();
             try {
                 CompositeQueryDemo cmpQuery = new CompositeQueryDemo(new ArrayResultSetHandler(), session.getConnection());
