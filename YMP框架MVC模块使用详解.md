@@ -269,3 +269,93 @@
         file.delete();
         return new JsonView("{ret : 0}");
     }
+
+## 自定义控制器请求方法的处理 ##
+
+- 首先，实现IRequestMethodHandler接口
+
+        public class RequestMethodHandler implements IRequestMethodHandler {
+        
+            // 返回方法对象invoke时所需的参数集合
+            public Object[] getMethodParams() {
+                Object[] params = new Object[2];
+                String[] names = WebContext.getRequest().getParameterValues("name");
+                List<DemoVObject> _values = new ArrayList<DemoVObject>();
+                for (int i = 0; i < names.length; i++) {
+                    DemoVObject _o = new DemoVObject();
+                    _o.setName(names[i]);
+                    _values.add(_o);
+                }
+                params[0] = _values;
+                // 获取上传的文件包装对象
+                IUploadFileWrapper file = ((MultipartRequestWrapper) WebContext.getRequest()).getFile("file");
+                params[1] = file;
+                return params;
+            }
+            
+            // 执行参数的有效性验证
+            public Set<ValidateResult> doValidation(Method targetMethod, Object[] params) {
+                Set<ValidateResult> _return = new HashSet<ValidateResult>();
+                List<DemoVObject> _objs = (List<DemoVObject>) params[0];
+                PairObject<Validation, Map<String, ValidateRule[]>> _v = Validates.loadValidateRule(DemoVObject.class);
+                Map<String, Object> fieldValues = new HashMap<String, Object>();
+                Iterator<DemoVObject> _d = _objs.iterator();
+                while (_d.hasNext()) {
+                    DemoVObject _o = _d.next();
+                    fieldValues.put("name", _o.getName());
+                    fieldValues.put("age", _o.getAge());
+                    _return.addAll(Validates.execute(_v.getKey(), _v.getValue(), fieldValues));
+                }
+                return _return;
+            }
+        
+        }
+
+- 定义参数VO对象
+
+        @Validation
+        public class DemoVObject {
+        
+            @Validate({
+            @ValidateRule(RequriedValidator.NAME),
+            @ValidateRule(value = LengthValidator.NAME, params = { "min=3", "max=6" }) })
+            private String name;
+            
+            @Validate({
+            @ValidateRule(RequriedValidator.NAME),
+            @ValidateRule(value = NumericValidator.NAME, params = { "min=18",   "max=20" }) })
+            private Integer age;
+            
+            public DemoVObject() {
+            }
+            
+            public String getName() {
+            return name;
+            }
+            
+            public void setName(String name) {
+            this.name = name;
+            }
+            
+            public Integer getAge() {
+            return age;
+            }
+            
+            public void setAge(Integer age) {
+            this.age = age;
+            }
+        
+        }
+
+- 最后，定义控制器方法
+
+        @RequestMapping("/batchPost")
+        @RequestMethod({ HttpMethod.POST })
+        @Validation
+        @RequestMetodHandler(RequestMethodHandler.class)
+        @FileUpload
+        public IView batchPost(List<DemoVObject> vo, IUploadFileWrapper file) {
+            System.out.println(file.getName());
+            file.delete();
+            return new TextView(new JSONArray(vo, true).toString());
+        }
