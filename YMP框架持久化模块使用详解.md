@@ -341,6 +341,19 @@
             }
         }
 
+- 最终编译执行的SQL语句
+
+        SELECT
+        	m.NAME,
+        	m.spec_ids,
+        	attr.NAME AS attrName,
+        	attr.VALUE
+        
+        FROM
+        	tr_model m
+        LEFT JOIN tr_model_attribute attr ON (attr.model_id = m.id)
+        LIMIT 0, 2
+
 ## 如何使用数据库事务？ ##
 
 - 有返回值：
