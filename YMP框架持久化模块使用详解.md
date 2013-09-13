@@ -303,9 +303,9 @@
             _session.close();
         }
 
-## 如何通过编码方式创建和使用SQL组件查询？ ##
+## 如何通过编码方式创建和使用SQL组合查询？ ##
 
-- 首先，创建组件查询对象
+- 首先，创建组合查询对象
 
         public class CompositeQueryDemo<T> extends AbstractCompositeQuery<T> {
         
