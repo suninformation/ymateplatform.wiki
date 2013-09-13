@@ -303,6 +303,44 @@
             _session.close();
         }
 
+## 如何通过编码方式创建和使用SQL组件查询？ ##
+
+- 首先，创建组件查询对象
+
+        public class CompositeQueryDemo<T> extends AbstractCompositeQuery<T> {
+        
+            public CompositeQueryDemo(IResultSetHandler<T> handler) {
+                super(handler);
+            }
+            
+            public CompositeQueryDemo(IResultSetHandler<T> handler, IConnectionHolder conn) {
+                super(handler, conn);
+            }
+            
+            public void __doInitCompositeQuery() {
+                addCondition(createCondition(ModelModel.TABLE_NAME, "m")
+                        .addColumn(ModelModel.FIELDS.NAME)
+                        .addColumn(ModelModel.FIELDS.SPEC_IDS).setJoinType(JoinType.LEFT_JOIN));
+                addCondition(createCondition(ModelAttributeModel.TABLE_NAME, "attr")
+                        .addColumn(ModelAttributeModel.FIELDS.NAME, "attrName")
+                        .addColumn(ModelAttributeModel.FIELDS.VALUE)
+                        .setOnCondition("attr." + ModelAttributeModel.FIELDS.MODEL_ID + "=m." + ModelModel.FIELDS.ID));
+            }
+        
+        }
+
+- 执行查询
+
+        public PageResultSet<Object[]> findByCompositeQuery(String where, Object[] params, int page, int pageSize) throws Exception {
+            ISession session = JDBC.openSession();
+            try {
+                CompositeQueryDemo cmpQuery = new CompositeQueryDemo(new ArrayResultSetHandler(), session.getConnection());
+                return cmpQuery.doQuery(where, params, pageSize, page);
+            } finally {
+                session.close();
+            }
+        }
+
 ## 如何使用数据库事务？ ##
 
 - 有返回值：
@@ -310,10 +348,9 @@
         return Trans.exec(new TransResultTask<Integer>() {
             public void doTask() {
                 ISession _session =null;
-                int result;
                 try {
                     _session =  JDBC.openSession();
-                    result = _session.delete(BizFunModel.class, "123");
+                    int result = _session.delete(BizFunModel.class, "123");
                     // 设置返回值
                     this.setResult(result);
                 } catch (Exception e) {
