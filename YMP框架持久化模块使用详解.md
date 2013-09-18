@@ -354,44 +354,6 @@
         LEFT JOIN tr_model_attribute attr ON (attr.model_id = m.id)
         LIMIT 0, 2
 
-## 如何使用数据库事务？ ##
-
-- 有返回值：
-
-        return Trans.exec(new TransResultTask<Integer>() {
-            public void doTask() {
-                ISession _session =null;
-                try {
-                    _session =  JDBC.openSession();
-                    int result = _session.delete(BizFunModel.class, "123");
-                    // 设置返回值
-                    this.setResult(result);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                } finally {
-                    _session.close();
-                }
-            }
-        });
-
-- 无返回值：
-
-        Trans.exec(new ITransTask() {
-            public void doTask() {
-                ISession _session =null;
-                int result;
-                try {
-                    _session =  JDBC.openSession();
-                    _session.delete(BizFunModel.class, "123");
-                    // 设置返回值
-                } catch (Exception e) {
-                    e.printStackTrace();
-                } finally {
-                    _session.close();
-                }
-            }
-        });
-
 ## 如何定义和使用存储器？ ##
 
 - 首先定义存储器业务接口：
@@ -419,3 +381,66 @@
 
         IAuthenticationRepository _repo = JDBC.getBean(IAuthenticationRepository.class);
         _repo.sayHello("to me");
+
+## 如何使用数据库事务？ ##
+
+- 显式事务处理
+
+    - 有返回值：
+    
+            return Trans.exec(new TransResultTask<Integer>() {
+                public void doTask() {
+                    ISession _session =null;
+                    try {
+                        _session =  JDBC.openSession();
+                        int result = _session.delete(BizFunModel.class, "123");
+                        // 设置返回值
+                        this.setResult(result);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    } finally {
+                        _session.close();
+                    }
+                }
+            });
+    
+    - 无返回值：
+    
+            Trans.exec(new ITransTask() {
+                public void doTask() {
+                    ISession _session =null;
+                    int result;
+                    try {
+                        _session =  JDBC.openSession();
+                        _session.delete(BizFunModel.class, "123");
+                        // 设置返回值
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    } finally {
+                        _session.close();
+                    }
+                }
+            });
+
+- 声明式事务处理
+
+    - 在定义存储器接口方法时添加@Transaction注解，如：
+
+            public interface ITransRepository {
+            
+                @Transaction
+                public String sayHello(String uname);
+
+                @Transaction(TransactionLevel.TRANSACTION_READ_COMMITTED)
+                public String sayHi(String uname);
+    
+            }
+
+    - 需要通过JDBC.getProxyBean(...)获取存储器实例，如：
+
+            ITransRepository _repo = JDBC.getProxyBean(ITransRepository.class);
+            _repo.sayHi();
+
+    通过以上调整，存储器内被@Transaction注解声明的方法将被开启事务并与显式事务处理过程一样支持事务嵌套。
+
+    注：@Transaction注解必须声明在接口方法上；
