@@ -86,7 +86,7 @@ MVC模块提供了、注册和，并与插件模块整合，
  - 支持编码方式自定义多表关联组合查询*；
  - 支持JDBC事务嵌套；
 
-更多内容参见：[持久化模块使用详解](https://github.com/suninformation/ymateplatform/wiki/YMP框架持久化模块使用详解)
+更多内容参见：[持久化模块使用详解](https://github.com/suninformation/ymateplatform/wiki/YMP框架持久化模块使用详解) 以及 [持久化代码生成器使用详解](https://github.com/suninformation/ymateplatform/wiki/YMP框架持久化代码生成器使用详解)
 
 ### 验证模块 ###
 验证模块是参数有效性验证工具，对类方法的参数通过Annotation注解方式声明其验证规则，返回验证结果，并支持I18N；
