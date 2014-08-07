@@ -166,25 +166,25 @@
 
 单主键实体定义：
 
-    @Table(name = "BIZ_FUN")
+    @Entiry(name = "BIZ_FUN")
     public class BizFunModel extends BaseEntity<String> {
     
         private static final long serialVersionUID = 1L;
         
         @Id
-        @Column(name = "id")
+        @Property(name = "id")
         private String id;
         
-        @Column(name = "name")
+        @Property(name = "name")
         private String name;
         
-        @Column(name = "corp_flag")
+        @Property(name = "corp_flag")
         private Integer corpFlag;
         
-        @Column(name = "op_flag")
+        @Property(name = "op_flag")
         private Integer opFlag;
         
-        @Column(name = "biz_code")
+        @Property(name = "biz_code")
         private String bizCode;
 
         public String getId() {
@@ -208,11 +208,11 @@
         
             private static final long serialVersionUID = 1L;
             
-            @Column(name = "seq")
+            @Property(name = "seq")
             private Integer seq;
-            @Column(name = "sim")
+            @Property(name = "sim")
             private String sim;
-            @Column(name = "time")
+            @Property(name = "time")
             private String time;
 
             // 省略Get/Set方法
@@ -221,7 +221,7 @@
 
 - 实体定义：
 
-        @Table(name = "COMMAND_CALL")
+        @Property(name = "COMMAND_CALL")
         public class CommandCallModel extends BaseEntity<CommandCallPK> {
         
             private static final long serialVersionUID = 1L;
@@ -229,16 +229,16 @@
             @Id
             private CommandCallPK commandCallPK;
             
-            @Column(name = "commander_type")
+            @Property(name = "commander_type")
             private String commanderType;
             
-            @Column(name = "protocol_name")
+            @Property(name = "protocol_name")
             private Integer protocolName;
             
-            @Column(name = "code")
+            @Property(name = "code")
             private Integer code;
             
-            @Column(name = "message")
+            @Property(name = "message")
             private String message;
     
             public CommandCallPK getId() {
