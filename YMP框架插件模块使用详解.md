@@ -57,7 +57,7 @@
  - (5) 插件作者名称，此为附加属性；
  - (6) 作者邮箱地址，此为附加属性；
  - (7) 插件版本，此为附加属性；
- - (8) 是否加载时自动启动运行，若设置为false，则插件将在首次被调用时进行启动和初始化；
+ - (8) 是否加载时自动启动运行，若设置为true，则插件将在首次被调用时进行启动和初始化；
  - (9) 是否禁用当前插件，禁用的插件在插件加载过程中被忽略；
  - (10) 插件扩展内容部分，为方便基于插件进行二次开发，特预留此项，可根据需求自定义其内容，同时需要提供实现了IPluginExtraParser接口的分析器来分析该部份配置信息；
  - (11) 插件描述文字内容
@@ -72,7 +72,7 @@
 或者，通过默认配置对象，自定义插件配置扩展内容分析器和插件主目录，代码如下：
 
     IPluginConfig _config = new DefaultPluginConfig(new WebPluginExtraParser(), Cfgs.smartSearch("plugins"));
-    IPluginFactory _factory = Plugins.createPluginFactory();
+    IPluginFactory _factory = Plugins.createPluginFactory(_config);
 
 也可以通过重新定义IPluginConfig接口，实现自定义插件配置，建议采用默认配置；
 
