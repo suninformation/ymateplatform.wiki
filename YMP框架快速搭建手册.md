@@ -375,19 +375,19 @@
 
 - STEP 3：创建实体对象，继承BaseEntity抽象类，代码如下：
 
-        @Table(name = "system_config")
+        @Entity(name = "system_config")
         public class SystemConfigModel extends BaseEntity<String> {
         
             private static final long serialVersionUID = 1L;
             
             @Id
-            @Column(name = "id")
+            @Property(name = "id")
             private String id;
             
-            @Column(name = "cfg_value")
+            @Property(name = "cfg_value")
             private String cfgValue;
             
-            @Column(name = "data_type")
+            @Property(name = "data_type")
             private String dataType;
             
             @Column(name = "remark")
