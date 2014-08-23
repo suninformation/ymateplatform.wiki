@@ -260,7 +260,7 @@
         ISession _session = JDBC.openSession();
         try{
             // 指定条件查询BizFunModel实体，并仅返回id字段
-            List<BizFunModel> _result = _session.findAll(BizFunModel.class,"corpFlag > ?", new Object[] { "123" }, "id");
+            List<BizFunModel> _result = _session.findAll(BizFunModel.class,"corp_flag > ?", new Object[] { "123" }, "id");
         } finally {
             _session.close();
         }
